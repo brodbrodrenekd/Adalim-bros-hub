@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI App Hub — BRØDRENE K&D ADALIM JEWELRIES AND ACCESSORIES</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
     <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
     <!-- Lucide Icons via CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -113,7 +113,7 @@
                 <button onclick="switchTab('apps')" data-nav="apps" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent">
                     <i data-lucide="boxes" class="w-4 h-4"></i>
                     <span>My AI Apps</span>
-                    <span id="sidebarAppCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-surface-700 text-zinc-300">4</span>
+                    <span id="sidebarAppCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-surface-700 text-zinc-300">5</span>
                 </button>
                 <button onclick="switchTab('subscribers')" data-nav="subscribers" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent">
                     <i data-lucide="users" class="w-4 h-4"></i>
@@ -199,6 +199,67 @@
                         </div>
                     </div>
 
+                    <!-- Paytroniq Standalone App & Live Stripe Subscriptions -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-500/30">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="space-y-2 max-w-xl">
+                                <div class="flex items-center gap-2">
+                                    <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">Live • Standalone App</span>
+                                    <span class="text-xs text-zinc-400">Org. nr. 927 011 263</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">Paytroniq</h3>
+                                <p class="text-sm text-zinc-400">
+                                    AI quote-to-invoice &amp; 4-stage automated payment chaser with Norwegian MVA/VAT calculation. Subscribe directly via Stripe below.
+                                </p>
+                                <div class="pt-2">
+                                    <a href="/paytroniq" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-all">
+                                        <span>Launch Paytroniq</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-[460px] shrink-0">
+                                <!-- Pro Plan -->
+                                <div class="rounded-2xl border border-white/10 bg-surface-900/80 p-4 flex flex-col justify-between">
+                                    <div>
+                                        <div class="font-semibold text-white">Pro</div>
+                                        <div class="mt-1 text-lg font-bold text-white">299 NOK <span class="text-xs font-normal text-zinc-400">/mo</span></div>
+                                        <p class="mt-1 text-[11px] text-zinc-400">Save 20% with annual billing (2 868 kr/yr).</p>
+                                    </div>
+                                    <div class="mt-4 space-y-2">
+                                        <a href="[https://buy.stripe.com/00w3cweVh9bOdUe0yUdUY02](https://buy.stripe.com/00w3cweVh9bOdUe0yUdUY02)" class="block w-full rounded-lg bg-indigo-600 px-3 py-2 text-center text-xs font-semibold text-white hover:bg-indigo-500 transition-all">
+                                            Subscribe Monthly
+                                        </a>
+                                        <a href="[https://buy.stripe.com/5kQeVe9AX3Ru17s6XidUY03](https://buy.stripe.com/5kQeVe9AX3Ru17s6XidUY03)" class="block w-full rounded-lg border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-center text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20 transition-all">
+                                            Annual (-20%) · 2 868 kr
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Business Plan -->
+                                <div class="rounded-2xl border border-indigo-500/40 bg-surface-900/80 p-4 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="font-semibold text-white">Business</div>
+                                            <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-300">Unlimited</span>
+                                        </div>
+                                        <div class="mt-1 text-lg font-bold text-white">499 NOK <span class="text-xs font-normal text-zinc-400">/mo</span></div>
+                                        <p class="mt-1 text-[11px] text-zinc-400">Save 20% with annual billing (4 788 kr/yr).</p>
+                                    </div>
+                                    <div class="mt-4 space-y-2">
+                                        <a href="[https://buy.stripe.com/00w6oIeVhew803odlGdUY04](https://buy.stripe.com/00w6oIeVhew803odlGdUY04)" class="block w-full rounded-lg bg-indigo-600 px-3 py-2 text-center text-xs font-semibold text-white hover:bg-indigo-500 transition-all">
+                                            Subscribe Monthly
+                                        </a>
+                                        <a href="[https://buy.stripe.com/8x24gA00new8dUechCdUY05](https://buy.stripe.com/8x24gA00new8dUechCdUY05)" class="block w-full rounded-lg border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-center text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20 transition-all">
+                                            Annual (-20%) · 4 788 kr
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Pricing Plans Grid -->
                     <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Populated by JS so NOK/USD toggle updates prices -->
@@ -247,7 +308,7 @@
                             </div>
                             <div id="kpiSubscribers" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">0</div>
                             <div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-400">
-                                <span id="kpiPayingSubText">Across 4 active AI apps</span>
+                                <span id="kpiPayingSubText">Across 5 active AI apps</span>
                             </div>
                         </div>
 
@@ -259,9 +320,9 @@
                                     <i data-lucide="cpu" class="w-4 h-4"></i>
                                 </div>
                             </div>
-                            <div id="kpiApps" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">4</div>
+                            <div id="kpiApps" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">5</div>
                             <div class="mt-2 flex items-center gap-1.5 text-xs text-emerald-400">
-                                <span id="kpiAppsLiveText">3 Active • 1 Maintenance</span>
+                                <span id="kpiAppsLiveText">4 Active • 1 Maintenance</span>
                             </div>
                         </div>
 
@@ -664,7 +725,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-zinc-400 mb-1">App URL *</label>
-                        <input type="url" id="newAppUrl" required placeholder="https://myapp.ai" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-850 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500">
+                        <input type="url" id="newAppUrl" required placeholder="[https://myapp.ai](https://myapp.ai)" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-850 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-zinc-400 mb-1">Category</label>
@@ -797,15 +858,45 @@
     </div>
 
     <script>
+        // ==================== LIVE STRIPE LINKS (PAYTRONIQ) ====================
+        const STRIPE_LINKS = {
+            pro: {
+                monthly: "[https://buy.stripe.com/00w3cweVh9bOdUe0yUdUY02](https://buy.stripe.com/00w3cweVh9bOdUe0yUdUY02)",
+                annual: "[https://buy.stripe.com/5kQeVe9AX3Ru17s6XidUY03](https://buy.stripe.com/5kQeVe9AX3Ru17s6XidUY03)",
+            },
+            business: {
+                monthly: "[https://buy.stripe.com/00w6oIeVhew803odlGdUY04](https://buy.stripe.com/00w6oIeVhew803odlGdUY04)",
+                annual: "[https://buy.stripe.com/8x24gA00new8dUechCdUY05](https://buy.stripe.com/8x24gA00new8dUechCdUY05)",
+            },
+        };
+
+        function goToStripeCheckout(plan, billingCycle = "monthly") {
+            const url = STRIPE_LINKS[plan]?.[billingCycle];
+            if (url) {
+                window.location.href = url;
+            }
+        }
+
         // ==================== STATE & DEFAULT DATA ====================
         const EXCHANGE_RATE_USD = 0.092;
 
         const defaultApps = [
             {
+                id: 'app-paytroniq',
+                name: 'Paytroniq',
+                description: 'AI quote-to-invoice & 4-stage automated payment chaser with Norwegian MVA/VAT calculation.',
+                url: '/paytroniq',
+                category: 'Productivity',
+                priceNOK: 299,
+                status: 'Active',
+                subscribers: 0,
+                icon: 'receipt-text'
+            },
+            {
                 id: 'app-1',
                 name: 'AI Story Studio',
                 description: 'Generate illustrated children’s stories and interactive chapters with consistent AI characters.',
-                url: 'https://storystudio.ai',
+                url: '[https://storystudio.ai](https://storystudio.ai)',
                 category: 'Writing',
                 priceNOK: 199,
                 status: 'Active',
@@ -816,7 +907,7 @@
                 id: 'app-2',
                 name: 'Short-Drama Script Gen',
                 description: 'Viral vertical short-drama script generator with hook pacing, twists, and dialogue formatting.',
-                url: 'https://dramascript.ai',
+                url: '[https://dramascript.ai](https://dramascript.ai)',
                 category: 'Video',
                 priceNOK: 249,
                 status: 'Active',
@@ -827,7 +918,7 @@
                 id: 'app-3',
                 name: 'Retro Video Intro Maker',
                 description: 'Turn prompts into 80s synthwave and VHS-style intro animations for YouTube and TikTok.',
-                url: 'https://retrointro.ai',
+                url: '[https://retrointro.ai](https://retrointro.ai)',
                 category: 'Video',
                 priceNOK: 149,
                 status: 'Active',
@@ -838,7 +929,7 @@
                 id: 'app-4',
                 name: 'Photo Restoration Pro',
                 description: 'One-click AI upscaling, scratch removal, and realistic colorization for vintage family photos.',
-                url: 'https://photorestore.ai',
+                url: '[https://photorestore.ai](https://photorestore.ai)',
                 category: 'Image',
                 priceNOK: 129,
                 status: 'Maintenance',
@@ -1117,6 +1208,7 @@
             const grid = document.getElementById('appsGrid');
             grid.innerHTML = state.apps.map(app => {
                 const isActive = app.status === 'Active';
+                const targetAttr = app.url.startsWith('/') ? '' : 'target="_blank" rel="noopener"';
                 return `
                 <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/40 transition-all group">
                     <div>
@@ -1139,7 +1231,7 @@
                             <span class="font-semibold text-white">${formatMoney(app.priceNOK)}<span class="text-zinc-500 font-normal">/mo</span></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <a href="${app.url}" target="_blank" rel="noopener" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                            <a href="${app.url}" ${targetAttr} class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
                                 <span>Launch App</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
@@ -1396,4 +1488,3 @@
     </script>
 </body>
 </html>
-```
