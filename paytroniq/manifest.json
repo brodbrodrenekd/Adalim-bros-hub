@@ -13,12 +13,6 @@
       "src": "/paytroniq/icon.jpg",
       "sizes": "1330x1313",
       "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/paytroniq/icon.jpg",
-      "sizes": "1330x1313",
-      "type": "image/jpeg",
       "purpose": "maskable"
     }
   ]
