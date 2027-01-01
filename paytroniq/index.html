@@ -409,5 +409,10 @@
       });
     });
   </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/paytroniq/sw.js');
+  }
+</script>
 </body>
 </html>
