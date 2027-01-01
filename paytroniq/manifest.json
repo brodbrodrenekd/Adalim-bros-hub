@@ -1,0 +1,19 @@
+{
+  "name": "PAYTRONIQ",
+  "short_name": "PAYTRONIQ",
+  "description": "Intelligent Finance. Automated Payments.",
+  "start_url": "/paytroniq/",
+  "scope": "/paytroniq/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/paytroniq/icon.jpg",
+      "sizes": "1330x1313",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
