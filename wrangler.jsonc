@@ -1,0 +1,10 @@
+{
+  "name": "adalim-bros-hub",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html"]
+  }
+}
