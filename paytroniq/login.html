@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paytroniq — Subscriber Login</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --text: #f3f6fb; --muted: #9aa7bd; --accent: #22c55e; --border: #243047; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); color: var(--text); }
+    .card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--muted); }
+    input { width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b0f17; color: var(--text); font-size: 1rem; }
+    .row { display: flex; gap: 10px; }
+    button { flex: 1; padding: 12px; border-radius: 10px; border: 0; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .primary { background: var(--accent); color: #052e16; }
+    .secondary { background: #1e293b; color: var(--text); }
+    .ghost { width: 100%; margin-top: 10px; background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    #status { margin-top: 14px; font-size: 0.88rem; min-height: 20px; color: #86efac; }
+    #sessionBox { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Paytroniq</h1>
+    <p>Sign in or create your subscriber account.</p>
+
+    <form id="authForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="you@company.no" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" />
+
+      <div class="row">
+        <button type="submit" class="primary" id="signInBtn">Log in</button>
+        <button type="button" class="secondary" id="signUpBtn">Sign up</button>
+      </div>
+      <button type="button" class="ghost" id="magicBtn">Send magic link (no password)</button>
+    </form>
+
+    <div id="status" role="status"></div>
+
+    <div id="sessionBox">
+      <div id="userEmail" style="margin-bottom:10px;font-size:0.9rem;"></div>
+      <button type="button" class="secondary" id="signOutBtn" style="width:100%;">Log out</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    // Reusable Hub Config — swap these per app
+    const SUPABASE_URL = 'https://smgrwwnorhqtpmegbmxv.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_r5zpF27EnviHSAXHm-9_EQ_7vJDKiE-';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const statusEl = document.getElementById('status');
+    const sessionBox = document.getElementById('sessionBox');
+    const userEmailEl = document.getElementById('userEmail');
+    const authForm = document.getElementById('authForm');
+
+    const setStatus = (msg, isError = false) => {
+      statusEl.style.color = isError ? '#fca5a5' : '#86efac';
+      statusEl.textContent = msg;
+    };
+
+    const renderSession = (session) => {
+      if (session?.user) {
+        authForm.style.display = 'none';
+        sessionBox.style.display = 'block';
+        userEmailEl.textContent = `Signed in as ${session.user.email}`;
+      } else {
+        authForm.style.display = 'block';
+        sessionBox.style.display = 'none';
+      }
+    };
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('Signing in...');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: emailEl.value.trim(),
+        password: passEl.value
+      });
+      setStatus(error ? error.message : 'Logged in!', Boolean(error));
+    });
+
+    document.getElementById('signUpBtn').addEventListener('click', async () => {
+      if (!emailEl.value || passEl.value.length < 6) {
+        return setStatus('Enter an email and a 6+ character password.', true);
+      }
+      setStatus('Creating account...');
+      const { error } = await supabase.auth.signUp({
+        email: emailEl.value.trim(),
+        password: passEl.value
+      });
+      setStatus(error ? error.message : 'Account created! Check your email to confirm if required.', Boolean(error));
+    });
+
+    document.getElementById('magicBtn').addEventListener('click', async () => {
+      if (!emailEl.value) return setStatus('Enter your email first.', true);
+      setStatus('Sending magic link...');
+      const { error } = await supabase.auth.signInWithOtp({
+        email: emailEl.value.trim(),
+        options: { emailRedirectTo: window.location.origin }
+      });
+      setStatus(error ? error.message : 'Magic link sent! Check your inbox.', Boolean(error));
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      setStatus('Logged out.');
+    });
+
+    const { data: { session } } = await supabase.auth.getSession();
+    renderSession(session);
+    supabase.auth.onAuthStateChange((_event, nextSession) => renderSession(nextSession));
+  </script>
+</body>
+</html>
