@@ -414,5 +414,100 @@
     navigator.serviceWorker.register('/paytroniq/sw.js');
   }
 </script>
+  <!-- Paytroniq Strictly Required Login Pop-up -->
+<div id="authModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(11,15,23,0.94);backdrop-filter:blur(8px);place-items:center;padding:20px;">
+  <div style="width:100%;max-width:400px;background:#121826;border:1px solid #243047;border-radius:16px;padding:24px;color:#f3f6fb;font-family:system-ui,-apple-system,sans-serif;">
+    <h2 style="margin:0 0 6px;font-size:1.35rem;">Paytroniq</h2>
+    <p style="margin:0 0 18px;color:#9aa7bd;font-size:0.9rem;">Sign in or create an account to continue.</p>
+
+    <form id="modalAuthForm">
+      <label for="mEmail" style="display:block;font-size:0.85rem;margin-bottom:6px;color:#9aa7bd;">Email</label>
+      <input id="mEmail" type="email" autocomplete="email" required placeholder="you@company.no" style="width:100%;padding:12px;margin-bottom:14px;border-radius:10px;border:1px solid #243047;background:#0b0f17;color:#f3f6fb;font-size:1rem;box-sizing:border-box;" />
+
+      <label for="mPass" style="display:block;font-size:0.85rem;margin-bottom:6px;color:#9aa7bd;">Password</label>
+      <input id="mPass" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" style="width:100%;padding:12px;margin-bottom:14px;border-radius:10px;border:1px solid #243047;background:#0b0f17;color:#f3f6fb;font-size:1rem;box-sizing:border-box;" />
+
+      <div style="display:flex;gap:10px;">
+        <button type="submit" style="flex:1;padding:12px;border-radius:10px;border:0;background:#22c55e;color:#052e16;font-weight:600;font-size:0.95rem;cursor:pointer;">Log in</button>
+        <button type="button" id="mSignUp" style="flex:1;padding:12px;border-radius:10px;border:0;background:#1e293b;color:#f3f6fb;font-weight:600;font-size:0.95rem;cursor:pointer;">Sign up</button>
+      </div>
+      <button type="button" id="mMagic" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;background:transparent;color:#9aa7bd;border:1px solid #243047;font-weight:600;font-size:0.9rem;cursor:pointer;">Send magic link (no password)</button>
+    </form>
+
+    <div id="mStatus" role="status" style="margin-top:14px;font-size:0.88rem;min-height:18px;color:#86efac;"></div>
+  </div>
+</div>
+
+<!-- Optional Floating Log Out Button (shows only when signed in) -->
+<button id="appSignOutBtn" type="button" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9998;padding:10px 14px;border-radius:10px;border:1px solid #243047;background:#121826;color:#f3f6fb;font-size:0.85rem;font-weight:600;cursor:pointer;">Log out</button>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+  const SUPABASE_URL = 'https://smgrwwnorhqtpmegbmxv.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_r5zpF27EnviHSAXHm-9_EQ_7vJDKiE-';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const modal = document.getElementById('authModal');
+  const signOutBtn = document.getElementById('appSignOutBtn');
+  const mStatus = document.getElementById('mStatus');
+  const mEmail = document.getElementById('mEmail');
+  const mPass = document.getElementById('mPass');
+
+  const setStatus = (msg, isErr = false) => {
+    mStatus.style.color = isErr ? '#fca5a5' : '#86efac';
+    mStatus.textContent = msg;
+  };
+
+  const syncAuthUI = (session) => {
+    const loggedIn = Boolean(session?.user);
+    modal.style.display = loggedIn ? 'none' : 'grid';
+    signOutBtn.style.display = loggedIn ? 'inline-block' : 'none';
+    document.body.style.overflow = loggedIn ? '' : 'hidden';
+  };
+
+  const { data: { session } } = await supabase.auth.getSession();
+  syncAuthUI(session);
+
+  supabase.auth.onAuthStateChange((_e, nextSession) => {
+    syncAuthUI(nextSession);
+  });
+
+  signOutBtn.addEventListener('click', async () => {
+    await supabase.auth.signOut();
+  });
+
+  document.getElementById('modalAuthForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setStatus('Signing in...');
+    const { error } = await supabase.auth.signInWithPassword({
+      email: mEmail.value.trim(),
+      password: mPass.value
+    });
+    setStatus(error ? error.message : 'Logged in!', Boolean(error));
+  });
+
+  document.getElementById('mSignUp').addEventListener('click', async () => {
+    if (!mEmail.value || mPass.value.length < 6) {
+      return setStatus('Enter an email and a 6+ character password.', true);
+    }
+    setStatus('Creating account...');
+    const { error } = await supabase.auth.signUp({
+      email: mEmail.value.trim(),
+      password: mPass.value
+    });
+    setStatus(error ? error.message : 'Account created! Check your email to confirm.', Boolean(error));
+  });
+
+  document.getElementById('mMagic').addEventListener('click', async () => {
+    if (!mEmail.value) return setStatus('Enter your email first.', true);
+    setStatus('Sending magic link...');
+    const { error } = await supabase.auth.signInOtp({
+      email: mEmail.value.trim(),
+      options: { emailRedirectTo: window.location.href }
+    });
+    setStatus(error ? error.message : 'Magic link sent! Check your inbox.', Boolean(error));
+  });
+</script>
 </body>
 </html>
